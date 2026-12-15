@@ -1,0 +1,28 @@
+[Unit]
+Description=LEAF Window battery monitor
+Wants=bluetooth.service network-online.target time-sync.target
+After=bluetooth.service network-online.target time-sync.target
+
+[Service]
+Type=simple
+User=leaf-window
+SupplementaryGroups=bluetooth
+WorkingDirectory=/opt/leaf-window
+EnvironmentFile=/etc/leaf-window/reader.env
+LoadCredential=password:/etc/leaf-window/mqtt-password
+StateDirectory=leaf-window
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/leaf-window/.venv/bin/python -Bu /opt/leaf-window/monitor.py
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

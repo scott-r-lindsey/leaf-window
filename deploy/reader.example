@@ -1,0 +1,9 @@
+# Fill only the private copy on the Pi. Leave the password in the credential file.
+LEAF_BLE_ADDRESS=
+LEAF_CONTROLLER=hci0
+MQTT_HOST=
+MQTT_PORT=8883
+MQTT_USER=
+# Leave blank for the system CA bundle. Custom public CA must be readable by the service.
+MQTT_CA=
+ENABLE_METER_HINT=0

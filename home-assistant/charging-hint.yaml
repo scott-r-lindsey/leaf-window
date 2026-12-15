@@ -1,0 +1,39 @@
+blueprint:
+  name: LEAF Window charging hint
+  description: Send an expiring meter hint to one reader. Only changes polling timing.
+  domain: automation
+  input:
+    wall_power:
+      name: Dedicated charging power in watts
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: power
+    wall_energy:
+      name: Cumulative charging energy in kWh, updated at least once a minute
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: energy
+variables:
+  power: !input wall_power
+  energy: !input wall_energy
+triggers:
+  - trigger: time_pattern
+    seconds: "/20"
+actions:
+  - action: mqtt.publish
+    data:
+      topic: leaf_window/meter/active
+      qos: 0
+      retain: false
+      payload: >-
+        {% set valid = has_value(energy) and is_number(states(energy))
+           and state_attr(energy, 'unit_of_measurement') == 'kWh'
+           and state_attr(power, 'unit_of_measurement') == 'W'
+           and states(power) | float(0) > 200
+           and 0 <= as_timestamp(now()) - as_timestamp(states[energy].last_updated) <= 90 %}
+        {{ {'active': valid, 'at': as_timestamp(now()) | int} | to_json }}
+mode: single

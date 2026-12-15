@@ -1,0 +1,15 @@
+type: markdown
+title: LEAF battery
+content: |-
+  {% set sensor = 'sensor.leaf_window_battery' %}
+  {% set stamp = as_timestamp(state_attr(sensor, 'measured_at'), none) %}
+  {% if has_value(sensor) and stamp is not none %}
+  ## {{ states(sensor) | float | round(1) }}%
+  Last measured {{ stamp | timestamp_custom('%b %d, %H:%M', true) }}
+
+  {% if as_timestamp(now()) - stamp > 900 %}
+  **Older than 15 minutes.** This is the last measurement.
+  {% endif %}
+  {% else %}
+  Waiting for a verified battery reading.
+  {% endif %}
