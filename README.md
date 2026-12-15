@@ -60,3 +60,7 @@ A retained MQTT percentage can be old. Check **measured_at** before using it. Se
 ## Share a result
 
 Open a [compatibility report](https://github.com/scott-r-lindsey/leaf-window/issues/new?template=compatibility.md). Unknown and unsuccessful combinations are useful. Share only summaries. Keep VINs, addresses, exact times, locations, broker configuration, raw vehicle traces and credentials private.
+
+## License
+
+[MIT License](LICENSE) · Copyright © 2026 Scott Lindsey
