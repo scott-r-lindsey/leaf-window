@@ -32,7 +32,9 @@ The demo opens a simulated 30-second window starting at second 15. Both runs hol
 | No reads without the hint | The next scheduled request falls outside the window. |
 | Reads at 21.2, 32.4 and 43.6 seconds with the hint | The reader tries sooner and keeps polling after success. |
 | 62.00% measured → 64.13% projected | A separate example adds 0.96 kWh at the wall using assumed losses and usable capacity. |
-| Interrupted projection returns null | A previous estimate cannot cross a charging interruption. |
+| Interrupted projection returns null | The estimate pauses while the meter is idle. |
+| Resumed forecast of 63.98% | A separate replay learns 2.00 points per wall kWh and includes both runs since the last measurement. |
+| [Loss of updates](docs/meter.md#simulate-loss-of-updates) | A synthetic counter reaches its energy threshold after two hours. A stalled counter reaches the backup time after two hours and fifteen minutes. |
 
 Try `python3 demo.py --start 42 --duration 8` to find the limits. Timing on a car varies.
 
@@ -49,7 +51,7 @@ The [agent guide](docs/agent-guide.md) includes follow-up prompts, expected evid
 - A Linux BLE reader with supply checks, response validation, adaptive retries and a local outbox for the newest unsent reading.
 - A Home Assistant MQTT discovery sensor and [dashboard card](home-assistant/card.yaml) with the last measurement time.
 - An optional [automation blueprint](home-assistant/charging-hint.yaml) to shorten retries with a dedicated meter.
-- An offline [projection tool](docs/meter.md) for experimenting with wall energy. Only measured values go to the battery sensor.
+- An offline [projection tool](docs/meter.md) that learns from measured readings and estimates the wall energy and time remaining to a chosen percentage. Only measured values go to the battery sensor.
 
 ## Before connecting
 
